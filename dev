@@ -1,0 +1,188 @@
+#using docker
+docker pull jenkins/jenkins:lts
+docker run -d --name jenkins -p 9000:8080 -p 50000:50000 -v jenkins_home:/var/jenkins_home jenkins/jenkins:lts
+docker ps
+docker start jenkins
+#runs on port 9000
+--------------------------------------------------------------------------------------------------------------
+
+sudo apt update
+sudo apt upgrade -y
+
+sudo apt install apt-transport-https ca-certificates curl software-properties-common -y
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+
+sudo apt update
+sudo apt install docker-ce docker-ce-cli containerd.io -y
+
+docker --version
+
+sudo systemctl start docker
+sudo systemctl enable docker
+sudo systemctl status docker
+
+sudo usermod -aG docker $USER
+newgrp docker
+
+docker info
+docker pull hello-world
+docker run hello-world
+docker ps
+docker ps -a
+docker stop <container_id>
+docker rm <container_id>
+docker images
+
+docker rmi <image_id>
+
+mkdir ~/docker-webapp
+cd ~/docker-webapp
+
+nano index.html
+<h1>Hello Docker!</h1>
+ 
+nano Dockerfile 
+# Use official Nginx image as base
+FROM nginx:alpine
+
+# Copy our html to nginx html folder
+COPY index.html /usr/share/nginx/html/index.html
+
+# Expose port 80
+EXPOSE 80
+
+
+docker build -t my-webapp .
+docker run -d -p 8081:80 my-webapp 
+
+http://localhost:8081
+
+docker ps
+docker stop <container_id>
+-------------------------------------------------------------------------------------------------------------------------------------------
+
+sudo apt update
+
+sudo apt install puppetserver
+sudo apt install puppet-agent
+
+sudo systemctl start puppetserver
+sudo systemctl enable puppetserver
+
+sudo systemctl status puppetserver
+
+puppet --version
+sudo puppet agent -t
+
+--------------
+sudo mkdir -p /etc/puppetlabs/code/environments/production/manifests
+sudo nano /etc/puppetlabs/code/environments/production/manifests/site.pp
+
+file { '/tmp/hello.txt':
+  ensure  => present,
+  content => 'Hello Puppet',
+}
+
+sudo puppet apply /etc/puppetlabs/code/environments/production/manifests/site.pp
+cat /tmp/hello.txt
+
+----------------
+sudo nano /etc/puppetlabs/code/environments/production/manifests/sample.pp
+
+class sample {
+  file { '/tmp/class.txt':
+    ensure  => present,
+    content => 'This is Puppet Class',
+  }
+}
+
+sudo nano /etc/puppetlabs/code/environments/production/manifests/site.pp
+include sample
+
+(sudo puppet apply /etc/puppetlabs/code/environments/production/manifests/site.pp)
+sudo puppet apply \
+--modulepath=/etc/puppetlabs/code/environments/production/modules \
+/etc/puppetlabs/code/environments/production/manifests/site.pp
+
+cat /tmp/class.txt
+
+-----------------
+sudo mkdir -p /etc/puppetlabs/code/environments/production/modules/test/manifests
+sudo nano /etc/puppetlabs/code/environments/production/modules/test/manifests/init.pp
+
+class test {
+  file { '/tmp/module.txt':
+    ensure  => present,
+    content => 'This is Puppet Module',
+  }
+}
+
+sudo nano /etc/puppetlabs/code/environments/production/manifests/site.pp
+include test
+
+sudo puppet apply \
+--modulepath=/etc/puppetlabs/code/environments/production/modules \
+/etc/puppetlabs/code/environments/production/manifests/site.pp
+
+cat /tmp/module.txt
+
+
+----------------------------------------
+
+git init
+git status
+git clone <repo url>
+git add <filename>    # Add a specific file
+git add .             # Add all changes
+
+# 4. Commit changes
+git commit -m "Your commit message"
+
+# 5. Pull changes from remote
+git pull <remote> <branch>   # e.g., git pull origin main
+
+# 6. Push changes to remote
+git push <remote> <branch>   # e.g., git push origin main
+
+# 7. Fetch changes from remote (download without merge)
+git fetch <remote>            # e.g., git fetch origin
+
+# 8. Branching
+git branch                   # List local branches
+git branch <branch_name>     # Create a new branch
+
+# 9. Checkout branch
+git checkout <branch_name>   # Switch to an existing branch
+git checkout -b <branch_name> # Create and switch to a new branch
+
+# 10. Merge branches
+git merge <branch_name>      # Merge another branch into current branch
+
+# 11. List branches
+git branch       # Local branches
+git branch -r    # Remote branches
+git branch -a    # All branches
+
+# 12. Revoke / undo changes
+git restore <filename>               # Undo changes in unstaged file
+git restore --staged <filename>     # Undo changes in staged file
+git reset --soft HEAD~1              # Undo last commit but keep changes staged
+git reset --hard HEAD~1              # Undo last commit and discard changes
+
+
+git config --global --unset user.name
+git config --global --unset user.email
+git config --global user.name Sriya987
+git config --global user.email sriyakotagiriwar@gmail.com
+
+
+
+
+
+
+
+
+
+
+
